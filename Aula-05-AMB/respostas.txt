@@ -1,0 +1,47 @@
+1. Acesse /visitas até a contagem chegar a 5. 
+> feito
+2. Remova o banco com docker rm -f db. 
+> feito
+3. Acesse /visitas de novo. O que acontece, e por quê? 
+> a pagina retornou um erro  "Internal Server Error
+The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application."
+
+O erro acontece porque mesmo após apagar o container com o banco de dados, a aplicação do flask continua tentando reestabelecer uma conexão com ele. como não existe tratamento de erro para essa falha na aplicação o servidor retorna HTTP 500
+
+4. Recrie o banco com exatamente o mesmo comando do Passo 1. 
+> feito
+5. Acesse /visitas mais uma vez. A contagem continuou de onde parou?
+> Sim, a contagem continou de onde parou.
+
+Resultado esperado: {"visitas": 6}. A API não precisou ser recriada. ❓ 
+E se você tivesse esquecido o -v no Passo 1? Que número apareceria no passo 5?
+> apareceria {"visitas": 1}, pois o parametro -v é utilizado para montar um volume para que omos dados do postgreSQL persistam.
+
+1. Encontre a tabela visitas. > feito
+2. Confira se o número de linhas é igual ao total de /visitas. > feito, sim.
+3. Responda: o Adminer precisou de -p? E o banco? 
+> O Adminer precisou, o banco não, o adminer precisa para acessar o banco pelo navegador, o PostgreSQL não pois a comunicação entre os containers acontece diretamente pelo docker.
+
+4. Por que o servidor é db, e não localhost?
+> O servidor é db porque é o nome do container que executa o PostgreSQL. como ambos  containers estão na mesma rede Docker, podem se comunicar pelo nome.
+
+Para cada situação, identifique o problema e proponha a correção. 
+
+SituaçãoA: a API foi criada com DATABASE_URL=postgresql://postgres:senha123@localhost:5432/postgres e responde erro 500. 
+
+> problema: a variavel DATABASE_URL está utilizando localhost, que aponta para o proprio container da API, e não para o container PostgreSQL.
+> solução: alterar localhost para db.
+
+SituaçãoB: o aluno recriou o banco e esqueceu o --network rede-api. O log da API mostra "Nameorservicenotknown". 
+
+> problema: O container PostgreSQL foi recriado sem a opção --network rede-api, assim ele não está nem conectado a mesma rede Docker da API, impedindo a comunicação pelo nome.
+> correção: Recriar o container conectando-o à rede  correta.
+
+SituaçãoC: o aluno recriou o banco com -v dados_db:/var/lib/postgresql/data, e a contagem voltou para 1.
+
+> problema: isso pode acontecer se o volume utilizado for diferente ou se ele tiver sido criado vazio.
+> correção: verificar se o volume original está sendo reutilizado.
+
+Questão final: qual a diferença entre docker rm -f db e docker volume rm dados-db? Use o seu projeto como exemplo.
+
+> O comando com o -f apaga o container a força, mesmo que ele esteja rodando, ja o sem precisa ser parado antes com Docker stop
