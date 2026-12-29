@@ -1,0 +1,8 @@
+| # | Tela | Problema | Heurística | Grav. | Recomendação |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Tela inicial / Login | Campos de login e senha apresentam tamanho reduzido, dificultando a visualização e a interação. | Estética e design minimalista | 2 – Baixa | Aumentar o tamanho dos campos e melhorar a organização visual da área de login. |
+| 3 | Tela inicial | Os ícones das funcionalidades não possuem identificação textual clara, dificultando a compreensão de suas funções. | Reconhecimento em vez de memorização | 3 – Alta | Adicionar legendas aos ícones e utilizar símbolos mais intuitivos. |
+| 4 | Tela inicial | A orientação para passar o mouse sobre os ícones depende de uma interação que não é evidente para todos os usuários. | Visibilidade do status do sistema | 2 – Baixa | Exibir descrições visíveis ou dicas de ajuda também ao clicar nos ícones. |
+| 5 | Tela inicial | Os textos explicativos apresentam fonte pequena e espaçamento reduzido, prejudicando a legibilidade. | Estética e design minimalista | 2 – Baixa | Aumentar o tamanho da fonte, melhorar o espaçamento e facilitar a leitura. |
+| 6 | Tela inicial | Existe um grande espaço vazio na parte central da página, causando desequilíbrio no aproveitamento da tela. | Estética e design minimalista | 2 – Baixa | Reorganizar os elementos e aproveitar melhor o espaço disponível. |
+| 7 | Tela inicial | A aparência dos ícones e dos elementos gráficos é antiga e pouco padronizada, dificultando a identificação das funcionalidades. | Consistência e padronização | 2 – Baixa | Modernizar os elementos visuais e padronizar cores, formatos e estilos dos ícones. |
